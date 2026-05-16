@@ -1,0 +1,45 @@
+# Environment and virtual environments
+.env
+venv/
+.venv/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyc
+
+# Testing and linting
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build and distribution
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Node.js (if any frontend)
+node_modules/
+
+# Data and logs
+data/
+logs/
+*.log
+*.tmp
+*.temp
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific (round metadata)
+score.json

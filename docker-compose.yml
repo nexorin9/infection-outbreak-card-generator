@@ -1,0 +1,32 @@
+# Infection Outbreak Card Generator - Docker Compose
+version: '3.8'
+
+services:
+  infection-outbreak-card-generator:
+    build: .
+    container_name: infection-outbreak-card-generator
+    volumes:
+      # 挂载数据目录
+      - ./data:/app/data
+      # 挂载输出目录
+      - ./output:/app/output
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: >
+      sh -c "python main.py load-data
+      --bed-flow data/sample/icu_bed_flow.csv
+      --antibiotic data/sample/icu_antibiotic.csv
+      --microbial data/sample/icu_microbial.csv
+      --output data/intermediate.json
+      && python main.py generate-cards
+      --input data/intermediate.json
+      --output output/reasoning_cards.pdf"
+
+  # 可选：使用预演模式
+  # run-drill:
+  #   build: .
+  #   container_name: infection-outbreak-drill
+  #   volumes:
+  #     - ./data:/app/data
+  #     - ./output:/app/output
+  #   command: python main.py run-drill --sim-hours 72

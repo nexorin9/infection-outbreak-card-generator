@@ -1,0 +1,148 @@
+# 院感暴发判断规则配置
+# 感染暴发判断时间窗、阈值、互斥规则
+
+# 时间窗口配置
+time_window:
+  # 默认暴发判断时间窗口（小时）
+  default_hours: 48
+  # 最小时间窗口（小时）
+  min_hours: 24
+  # 最大时间窗口（小时）
+  max_hours: 168
+
+# 聚集病例阈值
+cluster:
+  # 最小聚集病例数
+  min_cases: 2
+  # 中危阈值（病例数）
+  medium_threshold: 3
+  # 高危阈值（病例数）
+  high_threshold: 5
+  # 极高危阈值（病例数）
+  critical_threshold: 10
+
+# 病原菌白名单
+pathogen_whitelist:
+  # 高危病原菌（立即触发预警）
+  high_risk:
+    - "金黄色葡萄球菌"
+    - "耐甲氧西林金黄色葡萄球菌(MRSA)"
+    - "铜绿假单胞菌"
+    - "鲍曼不动杆菌"
+    - "肺炎克雷伯菌"
+    - "大肠埃希菌"
+    - "白念珠菌"
+  # 中危病原菌
+  medium_risk:
+    - "表皮葡萄球菌"
+    - "溶血葡萄球菌"
+    - "肠球菌属"
+    - "光滑念珠菌"
+  # 低危病原菌
+  low_risk:
+    - "其他革兰阳性菌"
+    - "其他革兰阴性菌"
+    - "真菌"
+
+# 互斥规则（同一患者同时满足以下条件时排除暴发可能）
+exclusion_rules:
+  # 采集标本类型互斥
+  specimen_types_exclude:
+    - "污染标本"
+    - "重复标本"
+  # 感染类型互斥（社区获得性感染不计入暴发）
+  infection_type_exclude:
+    - "社区获得性"
+    - "院外带入"
+
+# 病区类型权重
+ward_weights:
+  ICU: 1.5
+  NICU: 1.5
+  手术室: 1.3
+  烧伤科: 1.4
+  血液科: 1.4
+  肿瘤科: 1.3
+  普通病房: 1.0
+  急诊: 1.0
+
+# 预警级别配置
+alert_levels:
+  # 低危预警（蓝）
+  low:
+    min_cases: 2
+    time_window_hours: 72
+    risk_score_threshold: 30
+  # 中危预警（黄）
+  medium:
+    min_cases: 3
+    time_window_hours: 48
+    risk_score_threshold: 50
+  # 高危预警（橙）
+  high:
+    min_cases: 5
+    time_window_hours: 48
+    risk_score_threshold: 70
+  # 极高危预警（红）
+  critical:
+    min_cases: 10
+    time_window_hours: 24
+    risk_score_threshold: 90
+
+# 评分引擎配置
+scoring:
+  # 推理卡评分权重
+  card_weights:
+    detection_accuracy: 0.4
+    timeline_correctness: 0.3
+    risk_assessment: 0.3
+
+  # 时间线正确性评分标准
+  timeline_scoring:
+    full_match: 100
+    partial_match: 60
+    mismatch: 0
+
+  # 风险评估正确性评分标准
+  risk_scoring:
+    correct_level: 100
+    one_level_off: 60
+    two_levels_off: 30
+    more_than_two_off: 0
+
+# 仿真配置（SimPy）
+simulation:
+  # ICU床位仿真参数
+  icu_beds:
+    default_count: 10
+    min_count: 5
+    max_count: 30
+
+  # 患者到达率（人/小时）
+  arrival_rate:
+    default: 0.5
+    high_season: 0.8
+
+  # 转出率（人/小时）
+  transfer_out_rate:
+    default: 0.3
+    recovery_rate: 0.4
+    death_rate: 0.1
+
+  # 预演时长（小时）
+  simulation_duration:
+    default: 72
+    max: 168
+
+# 数据验证配置
+validation:
+  # 日期范围上限（天）
+  max_date_range_days: 365
+  # 单文件最大记录数
+  max_records_per_file: 100000
+  # 支持的日期格式
+  date_formats:
+    - "%Y-%m-%d"
+    - "%Y/%m/%d"
+    - "%Y-%m-%d %H:%M:%S"
+    - "%Y/%m/%d %H:%M:%S"

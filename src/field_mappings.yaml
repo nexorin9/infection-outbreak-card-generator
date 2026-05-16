@@ -1,0 +1,182 @@
+# 多厂商LIS字段映射配置
+# 支持瑞美(Ruimei)、杏和(Ruihe)、东软(Dongsoft)三家厂商的字段映射
+
+# 床位流转数据字段映射
+bed_flow_mapping:
+  ruimei:
+    patient_id: "patient_id"
+    patient_name: "patient_name"
+    admission_date: "admit_date"
+    discharge_date: "discharge_date"
+    bed_no: "bed_no"
+    ward_code: "ward_code"
+    ward_name: "ward_name"
+    bed_status: "bed_status"
+    admission_type: "admit_type"
+    attending_doctor: "attending_doc"
+    diagnosis: "diagnosis"
+
+  ruihe:
+    patient_id: "pat_id"
+    patient_name: "pat_name"
+    admission_date: "in_date"
+    discharge_date: "out_date"
+    bed_no: "bed_number"
+    ward_code: "dept_code"
+    ward_name: "dept_name"
+    bed_status: "bed_state"
+    admission_type: "in_type"
+    attending_doctor: "doctor_name"
+    diagnosis: "diagnosis_text"
+
+  dongsoft:
+    patient_id: "patient_no"
+    patient_name: "patient_nm"
+    admission_date: "hospitalized_date"
+    discharge_date: "leave_date"
+    bed_no: "bed_id"
+    ward_code: "ward_id"
+    ward_name: "ward_nm"
+    bed_status: "bed_sts"
+    admission_type: " hospitalization_type"
+    attending_doctor: "main_doc"
+    diagnosis: "clinical_diag"
+
+# 抗菌药物医嘱字段映射
+antibiotic_mapping:
+  ruimei:
+    patient_id: "patient_id"
+    patient_name: "patient_name"
+    order_id: "order_no"
+    drug_code: "drug_code"
+    drug_name: "drug_name"
+    dosage: "dose"
+    dosage_unit: "dose_unit"
+    administration_route: "route"
+    frequency: "freq"
+    start_time: "order_start_time"
+    end_time: "order_end_time"
+    prescriber: "prescriber"
+    department: "dept_name"
+    antibiotic_category: "abx_category"
+
+  ruihe:
+    patient_id: "pat_id"
+    patient_name: "pat_name"
+    order_id: "order_id"
+    drug_code: "medicine_code"
+    drug_name: "medicine_name"
+    dosage: "dosage"
+    dosage_unit: "dosage_unit"
+    administration_route: "administration"
+    frequency: "frequency"
+    start_time: "start_dt"
+    end_time: "end_dt"
+    prescriber: "prescriber_name"
+    department: "department"
+    antibiotic_category: "abx_class"
+
+  dongsoft:
+    patient_id: "patient_no"
+    patient_name: "patient_nm"
+    order_id: "order_number"
+    drug_code: "drug_cd"
+    drug_name: "drug_nm"
+    dosage: "dosage_val"
+    dosage_unit: "dosage_unit"
+    administration_route: "admin_route"
+    frequency: "freq_cd"
+    start_time: "order_st_time"
+    end_time: "order_ed_time"
+    prescriber: "prescriber"
+    department: "dept_nm"
+    antibiotic_category: "antibiotic_type"
+
+# 微生物培养字段映射
+microbial_mapping:
+  ruimei:
+    patient_id: "patient_id"
+    patient_name: "patient_name"
+    culture_id: "culture_no"
+    specimen_type: "specimen"
+    specimen_collection_time: "collect_time"
+    lab_receive_time: "receive_time"
+    report_time: "report_time"
+    pathogen_code: "pathogen_code"
+    pathogen_name: "pathogen_name"
+    gram_stain: "gram_stain"
+    is_positive: "is_positive"
+    colony_count: "colony_count"
+    colony_unit: "colony_unit"
+    lab_code: "lab_code"
+    lab_name: "lab_name"
+    performer: "performer"
+
+  ruihe:
+    patient_id: "pat_id"
+    patient_name: "pat_nm"
+    culture_id: "culture_id"
+    specimen_type: "spec_type"
+    specimen_collection_time: "collection_dt"
+    lab_receive_time: "received_dt"
+    report_time: "report_dt"
+    pathogen_code: "germ_code"
+    pathogen_name: "germ_name"
+    gram_stain: "gram"
+    is_positive: "positive_flag"
+    colony_count: "cfu_count"
+    colony_unit: "cfu_unit"
+    lab_code: "lab_id"
+    lab_name: "lab_nm"
+    performer: "inspector"
+
+  dongsoft:
+    patient_id: "patient_no"
+    patient_name: "patient_nm"
+    culture_id: "culture_number"
+    specimen_type: "specimen_type"
+    specimen_collection_time: "specimen_dt"
+    lab_receive_time: "lab_in_dt"
+    report_time: "report_dt"
+    pathogen_code: "pathogen_cd"
+    pathogen_name: "pathogen_nm"
+    gram_stain: "gram_type"
+    is_positive: "positive"
+    colony_count: "colony_num"
+    colony_unit: "colony_unit"
+    lab_code: "lab_id"
+    lab_name: "lab_nm"
+    performer: "lab_performer"
+
+# 厂商检测关键词（用于自动识别）
+vendor_detection:
+  ruimei:
+    keywords: ["ruimei", "ruimei_lis", "RM-"]
+    field_suffixes: ["_rm", "_ruimei"]
+
+  ruihe:
+    keywords: ["ruihe", "rui_he", "RH-"]
+    field_suffixes: ["_rh", "_ruihe"]
+
+  dongsoft:
+    keywords: ["dongsoft", "neusoft", "DS-"]
+    field_suffixes: ["_ds", "_dongsoft"]
+
+# 默认字段名称映射（当无法识别厂商时使用）
+default_mapping:
+  patient_id: "patient_id"
+  patient_name: "patient_name"
+  admission_date: "admission_date"
+  discharge_date: "discharge_date"
+  bed_no: "bed_no"
+  ward_code: "ward_code"
+  ward_name: "ward_name"
+  order_id: "order_id"
+  drug_code: "drug_code"
+  drug_name: "drug_name"
+  dosage: "dosage"
+  dosage_unit: "dosage_unit"
+  culture_id: "culture_id"
+  specimen_type: "specimen_type"
+  report_time: "report_time"
+  pathogen_name: "pathogen_name"
